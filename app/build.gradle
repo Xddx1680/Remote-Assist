@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+android {
+    namespace 'com.xddx.remoteassist'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.xddx.remoteassist'
+        minSdk 26
+        targetSdk 34
+        versionCode build
+        versionName "1.${build}"
+    }
+    signingConfigs { app { storeFile rootProject.file('app.keystore'); storePassword 'android'; keyAlias 'app'; keyPassword 'android' } }
+    buildTypes { release { signingConfig signingConfigs.app } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
