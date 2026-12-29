@@ -67,14 +67,11 @@ public class ControlService extends AccessibilityService {
         LinearLayout box = Ui.layout(this, LinearLayout.VERTICAL);
         box.setPadding(Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16), Ui.dp(this, 16));
         Ui.color(box, Color.WHITE);
-        TextView t = new TextView(this);
-        t.setText("มีผู้ขอเชื่อมต่อ\nอนุญาตเฉพาะคนที่คุณรู้จักและไว้ใจ อย่าเปิดแอปธนาคารระหว่างแชร์");
-        t.setTextColor(Color.BLACK);
-        t.setTextSize(17);
-        box.addView(t);
+        Ui.text(box, "มีผู้ขอเชื่อมต่อ", 20, Ui.INK, true);
+        Ui.text(box, "อนุญาตเฉพาะคนที่คุณรู้จักและไว้ใจ และอย่าเปิดแอปธนาคารระหว่างแชร์", 14, Ui.MUTED, false);
         Ui.button(this, box, "อนุญาตสอน (ดูและวาด)", Ui.BLUE, v -> { dismiss(); answer.accept(1); });
-        Button full = Ui.button(this, box, "อนุญาตควบคุมเครื่อง", Ui.GREEN, v -> { dismiss(); answer.accept(2); });
-        Ui.button(this, box, "ปฏิเสธ", Ui.GRAY, v -> { dismiss(); answer.accept(0); });
+        Button full = Ui.button(this, box, "อนุญาตควบคุมเครื่อง", Ui.WHITE, v -> { dismiss(); answer.accept(2); });
+        Ui.button(this, box, "ปฏิเสธ", Ui.SOFT, v -> { dismiss(); answer.accept(0); });
         windows().addView(box, params(Math.min(Ui.dp(this, 320), Ui.screen(this).widthPixels), -2, 0));
         question = box;
         Ui.mark(full, "allow");

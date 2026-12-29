@@ -34,13 +34,16 @@ public class ViewerActivity extends Activity implements Link.Listener {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         LinearLayout root = Ui.layout(this, LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(17, 24, 39));
+        root.setBackgroundColor(Ui.INK);
+        root.setPadding(Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4));
         LinearLayout modes = row(root);
         teachButton = Ui.button(this, modes, "โหมดสอน", Ui.BLUE, v -> mode(true));
-        controlButton = Ui.button(this, modes, "โหมดควบคุม", Ui.GRAY, v -> mode(false));
+        controlButton = Ui.button(this, modes, "โหมดควบคุม", Ui.DARK, v -> mode(false));
         status = new TextView(this);
         status.setText("กำลังรอให้อีกเครื่องอนุญาต...");
-        status.setTextColor(Color.WHITE);
+        status.setTextColor(0xFFCBD5E1);
+        status.setTextSize(13);
+        status.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
         status.setGravity(Gravity.CENTER);
         root.addView(status);
         remote = new Remote(this);
@@ -51,17 +54,17 @@ public class ViewerActivity extends Activity implements Link.Listener {
         Button[] choices = new Button[4];
         for (int i = 0; i < 4; i++) {
             int n = i;
-            choices[i] = Ui.button(this, tools, names[i], i == 0 ? Ui.RED : Ui.GRAY, v -> {
+            choices[i] = Ui.button(this, tools, names[i], i == 0 ? Ui.WHITE : Ui.DARK, v -> {
                 tool = n;
-                for (int k = 0; k < 4; k++) Ui.color(choices[k], k == n ? Ui.RED : Ui.GRAY);
+                for (int k = 0; k < 4; k++) Ui.color(choices[k], k == n ? Ui.WHITE : Ui.DARK);
             });
         }
-        Ui.button(this, tools, "ล้าง", Ui.GRAY, v -> command("X", ""));
+        Ui.button(this, tools, "ล้าง", Ui.DARK, v -> command("X", ""));
         keys = row(root);
         String[] actions = {"ย้อนกลับ", "โฮม", "ล่าสุด", "แจ้งเตือน"};
         for (int i = 0; i < 4; i++) {
             int k = i + 1;
-            Ui.button(this, keys, actions[i], Ui.GREEN, v -> command("K", " " + k));
+            Ui.button(this, keys, actions[i], Ui.DARK, v -> command("K", " " + k));
         }
         keys.setVisibility(View.GONE);
         setContentView(root);
@@ -81,8 +84,8 @@ public class ViewerActivity extends Activity implements Link.Listener {
             return;
         }
         teach = wantTeach;
-        Ui.color(teachButton, teach ? Ui.BLUE : Ui.GRAY);
-        Ui.color(controlButton, teach ? Ui.GRAY : Ui.GREEN);
+        Ui.color(teachButton, teach ? Ui.BLUE : Ui.DARK);
+        Ui.color(controlButton, teach ? Ui.DARK : Ui.BLUE);
         tools.setVisibility(teach ? View.VISIBLE : View.GONE);
         keys.setVisibility(teach ? View.GONE : View.VISIBLE);
     }
@@ -118,7 +121,7 @@ public class ViewerActivity extends Activity implements Link.Listener {
                     return;
                 }
                 permission = a[2].equals("2") ? 2 : 1;
-                status.setText("เชื่อมต่อแล้ว · สองนิ้วเพื่อซูม · แตะข้อความนี้เพื่อพอดีจอ");
+                status.setText("เชื่อมต่อแล้ว ใช้สองนิ้วซูม แตะตรงนี้เพื่อพอดีจอ");
             }
         });
     }

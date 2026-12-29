@@ -17,7 +17,7 @@ import java.security.SecureRandom;
 final class Ui {
     static final int BG = 0xFFF5F7FA, WHITE = 0xFFFFFFFF, SOFT = 0xFFFEF2F2, LINE = 0xFFDCE3EC;
     static final int INK = 0xFF0F172A, MUTED = 0xFF5B6B82;
-    static final int BLUE = 0xFF1D4ED8, RED = 0xFFB91C1C, GREEN = 0xFF047857, GRAY = 0xFF334155;
+    static final int BLUE = 0xFF1D4ED8, RED = 0xFFB91C1C, GREEN = 0xFF047857, GRAY = 0xFF334155, DARK = 0xFF1E293B;
 
     static int dp(Context c, int v) {
         return (int) (v * c.getResources().getDisplayMetrics().density);

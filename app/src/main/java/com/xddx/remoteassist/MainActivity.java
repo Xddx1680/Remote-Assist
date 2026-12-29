@@ -5,6 +5,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.media.projection.MediaProjectionManager;
 import android.os.*;
 import android.provider.Settings;
@@ -90,12 +91,23 @@ public class MainActivity extends Activity {
         input.setSingleLine(true);
         input.setFilters(new InputFilter[]{new InputFilter.LengthFilter(11)});
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        give.addView(input);
+        GradientDrawable field = new GradientDrawable();
+        field.setColor(Ui.BG);
+        field.setCornerRadius(Ui.dp(this, 10));
+        field.setStroke(Ui.dp(this, 1), Ui.LINE);
+        input.setBackground(field);
+        input.setPadding(Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12), Ui.dp(this, 12));
+        LinearLayout.LayoutParams fieldParams = new LinearLayout.LayoutParams(-1, -2);
+        fieldParams.setMargins(Ui.dp(this, 3), Ui.dp(this, 8), Ui.dp(this, 3), Ui.dp(this, 4));
+        give.addView(input, fieldParams);
         Ui.button(this, give, "เชื่อมต่อ", Ui.BLUE, v -> {
             String code = input.getText().toString().toUpperCase().replaceAll("[^A-Z0-9]", "");
             if (code.length() != 10) input.setError("รหัสต้องมี 10 ตัว");
             else startActivity(new Intent(this, ViewerActivity.class).putExtra("code", code));
         });
+        TextView warning = Ui.text(root, "ธนาคารและหน่วยงานรัฐจะไม่ขอให้คุณแชร์หน้าจอ หากมีคนโทรมาขอรหัส ให้วางสาย", 13, Ui.MUTED, false);
+        warning.setGravity(Gravity.CENTER);
+        warning.setPadding(Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 8), 0);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
         Ui.mark(share, "share");
     }
