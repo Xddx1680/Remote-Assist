@@ -105,9 +105,6 @@ public class MainActivity extends Activity {
             if (code.length() != 10) input.setError("รหัสต้องมี 10 ตัว");
             else startActivity(new Intent(this, ViewerActivity.class).putExtra("code", code));
         });
-        TextView warning = Ui.text(root, "ธนาคารและหน่วยงานรัฐจะไม่ขอให้คุณแชร์หน้าจอ หากมีคนโทรมาขอรหัส ให้วางสาย", 13, Ui.MUTED, false);
-        warning.setGravity(Gravity.CENTER);
-        warning.setPadding(Ui.dp(this, 8), Ui.dp(this, 16), Ui.dp(this, 8), 0);
         if (Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 2);
         Ui.mark(share, "share");
     }
